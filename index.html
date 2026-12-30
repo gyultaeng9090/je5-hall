@@ -97,6 +97,29 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:24px
 .x{background:none;border:0;color:var(--dim);cursor:pointer;font-size:16px;line-height:1;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
 @media(max-width:980px){.main{grid-template-columns:minmax(0,1fr)}.bnow{display:none}.queue{max-height:none;overflow:visible}}
 @media(max-width:600px){.banner{gap:16px}.seal{width:64px;height:64px}.seal b{width:46px;height:46px;font-size:15px}.btxt h1{font-size:34px}.adds{grid-template-columns:minmax(0,1fr)}.it{grid-template-columns:72px minmax(0,1fr) 40px}}
+/* 상영 제어 */
+.live{display:none}
+.wb>.edit{display:contents}
+body.playing .edit{display:none}
+body.playing .live{display:flex}
+.ctl{flex-direction:column;gap:8px}
+.crow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cbtn{white-space:nowrap;height:44px;border-radius:6px;border:1px solid var(--ln2);background:#121b2c;color:#dfe5ef;font-size:14px;font-weight:600;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cbtn:hover:not(:disabled){border-color:#7f8ba1;background:#18233a}
+.cbtn:disabled{opacity:.4;cursor:default}
+.cbtn.main{background:var(--chip);color:#111a2a;border-color:transparent}
+.cbtn.stop{color:#f08a80;border-color:#5a2a2a}
+.lst{flex:1;min-height:0;overflow:auto;border-top:1px solid var(--ln);flex-direction:column}
+.lst::-webkit-scrollbar{width:8px}.lst::-webkit-scrollbar-thumb{background:#33415e;border-radius:4px}
+.li{display:grid;grid-template-columns:96px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln)}
+.li .st{font-size:13px;color:var(--dim)}
+.li.now{background:#1a2640}.li.now .st{color:#fff;font-weight:700}
+.li.done .st,.li.cut .st{color:var(--dim2)}
+.li.cut .tag{opacity:.4}.li.cut .st{text-decoration:line-through}
+.li .cbtn{height:34px;font-size:13px}
+.tag.t-step{background:#24314a;color:#c9d1de}
+.onair.on{color:#e0453b}
+#ready{background:radial-gradient(ellipse 60% 70% at 50% 45%,#1a2846 0,#0b101b 75%);cursor:pointer;pointer-events:auto}
 /* 상영 화면 */
 #stage{position:fixed;inset:0;background:#0b101b;display:none;cursor:none}
 #stage.on{display:block}
@@ -143,9 +166,10 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:24px
 
   <form class="main" id="f">
     <section class="win">
-      <div class="wt"><span class="dot"></span>당직실 상영기 — 상영 준비<span class="sp"></span><span class="onair">● STANDBY</span></div>
+      <div class="wt"><span class="dot"></span><span id="lTitleW">당직실 상영기 — 상영 준비</span><span class="sp"></span><span class="onair" id="onair">● STANDBY</span></div>
       <div class="wb">
-        <div class="screen"><div class="k">NOW SHOWING</div><div class="v" id="pTitle">CGV</div><div class="c">상영 개시를 누르면 이 화면부터 시작됩니다</div></div>
+        <div class="screen"><div class="k" id="pK">NOW SHOWING</div><div class="v" id="pTitle">CGV</div><div class="c" id="pC">상영 개시를 누르면 새 창이 열리고 이 화면부터 시작됩니다</div></div>
+        <div class="edit">
         <div>
           <label class="lbl" for="title">오늘의 상영작</label>
           <p class="help">입장 화면과 위쪽 배너에 크게 보이는 영화 제목입니다.</p>
@@ -166,12 +190,28 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:24px
           <button type="submit" class="btn pri" id="start">▶&nbsp;상영 개시</button>
           <button type="button" class="btn ghost" id="openGuide">사용 안내</button>
         </div>
+        </div>
+        <div class="live ctl">
+          <p class="help" style="margin:0">상영은 새로 열린 창에서 진행됩니다. 여기서 누르면 그 창이 바로 따라 움직입니다.</p>
+          <div class="crow">
+            <button type="button" class="cbtn main" id="cPause">일시정지</button>
+            <button type="button" class="cbtn" id="cNext">다음으로</button>
+            <button type="button" class="cbtn stop" id="cStop">상영 중단</button>
+          </div>
+          <p class="help" style="margin:4px 0 0">남은 순서를 한 번에 건너뜁니다.</p>
+          <div class="crow">
+            <button type="button" class="cbtn" data-skip="ads">광고 건너뛰기</button>
+            <button type="button" class="cbtn" data-skip="trailers">예고편 건너뛰기</button>
+            <button type="button" class="cbtn" data-skip="all">바로 본편으로</button>
+          </div>
+          <button type="button" class="cbtn" id="cFocus">상영 창 앞으로 가져오기</button>
+        </div>
       </div>
     </section>
 
     <section class="win">
-      <div class="wt"><span class="dot"></span>송출 대기열<span class="sp"></span><span id="qCount">총 0편</span></div>
-      <div class="wb">
+      <div class="wt"><span class="dot"></span><span id="qTitle">송출 대기열</span><span class="sp"></span><span id="qCount">총 0편</span></div>
+      <div class="wb edit" id="qEdit">
         <div class="qhead">
           <p class="help" style="margin:0">재생할 유튜브 영상 링크를 칸마다 하나씩 넣으세요. 아래 순서대로, 같은 종류 안에서는 번호 순서대로 재생됩니다.</p>
         </div>
@@ -182,6 +222,10 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:24px
           <button type="button" class="add" data-for="trailers">+ 예고편 추가</button>
           <button type="button" class="add" data-for="intro">+ 시작 영상 추가</button>
         </div>
+      </div>
+      <div class="wb live">
+        <p class="help" style="margin:0">지금 상영 순서입니다. 아직 나오지 않은 항목은 ‘빼기’로 뺄 수 있고, 뺀 항목은 ‘되돌리기’로 다시 넣을 수 있습니다.</p>
+        <div class="lst live" id="lst"></div>
       </div>
     </section>
   </form>
@@ -194,9 +238,10 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:24px
       <ol>
         <li>상영작 제목과 본편 OTT 링크를 넣습니다.<br><span>OTT 링크는 영화 재생 화면의 주소창 주소입니다.</span></li>
         <li>송출 대기열에 광고·예고편·시작 영상 유튜브 링크를 넣습니다.<br><span>시작 영상은 본편 바로 직전에 나오는 영상입니다.</span></li>
-        <li>디스코드에서 이 크롬 창을 화면 공유한 뒤 <b>상영 개시</b>를 누릅니다.<br><span>크롬·디스코드 하드웨어 가속을 꺼야 OTT 화면이 검게 나오지 않습니다.</span></li>
+        <li><b>상영 개시</b>를 누르면 상영용 새 창이 열립니다. 디스코드에서 그 창을 화면 공유한 뒤, 창을 클릭하면 시작됩니다.<br><span>크롬·디스코드 하드웨어 가속을 꺼야 OTT 화면이 검게 나오지 않습니다.</span></li>
+        <li>상영 중에는 이 화면에서 일시정지·다음으로·광고 건너뛰기·바로 본편·상영 중단을 할 수 있고, 남은 영상을 하나씩 뺄 수도 있습니다.</li>
         <li>본편(OTT)으로 넘어가면 전체화면이 풀리니 <kbd>F</kbd> 키를 눌러 주세요.</li>
-        <li>상영 중 <kbd>→</kbd> 다음으로 넘기기 · <kbd>Space</kbd> 일시정지 · <kbd>Esc</kbd> 두 번 상영 중단</li>
+        <li>상영 창에서도 <kbd>→</kbd> 다음으로 · <kbd>Space</kbd> 일시정지 · <kbd>Esc</kbd> 두 번 상영 중단이 됩니다.</li>
       </ol>
       <div class="btns"><button type="button" class="btn pri" id="okGuide">확인</button></div>
     </div>
@@ -206,6 +251,12 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:24px
 <div id="stage">
   <div id="ytbox"><div id="yt"></div></div>
   <div id="vtag" class="tag t-ads"></div>
+  <section class="scr" id="ready">
+    <div class="seal"><b>CGV</b></div>
+    <div class="k">READY</div>
+    <h2 id="rTitle"></h2>
+    <div class="c">디스코드에서 이 창을 화면 공유한 뒤, 화면을 클릭하면 상영이 시작됩니다</div>
+  </section>
   <section class="scr" id="sLobby">
     <div class="seal"><b>CGV</b></div>
     <div class="k">NOW SHOWING</div>
@@ -307,75 +358,176 @@ const openG=()=>$('guide').classList.add('on'),closeG=()=>$('guide').classList.r
 $('openGuide').addEventListener('click',openG);$('closeGuide').addEventListener('click',closeG);$('okGuide').addEventListener('click',closeG);
 $('guide').addEventListener('click',e=>{if(e.target.id==='guide')closeG()});
 
-/* YouTube 플레이어 */
+const PLAYER=location.hash==='#play';
+const bc=('BroadcastChannel' in window)?new BroadcastChannel('cgv-theater'):null;
+const send=m=>{try{bc&&bc.postMessage(m)}catch(e){}};
+
+/* ===== 제어판 (첫 화면) ===== */
+let pwin=null,pollT=null,lastSteps=[];
+function setPlaying(on){
+  document.body.classList.toggle('playing',on);
+  $('onair').textContent=on?'● ON AIR':'● STANDBY';$('onair').classList.toggle('on',on);
+  $('qTitle').textContent=on?'송출 현황':'송출 대기열';
+  $('lTitleW').textContent=on?'당직실 상영기 — 상영 제어':'당직실 상영기 — 상영 준비';
+  if(!on){$('pK').textContent='NOW SHOWING';$('pTitle').textContent=$('title').value.trim()||'CGV';$('pC').textContent='상영 개시를 누르면 새 창이 열리고 이 화면부터 시작됩니다';renderMeta()}
+}
+const ST={wait:'대기',now:'재생 중',done:'완료',cut:'빠짐'};
+function renderLive(m){
+  lastSteps=m.steps;
+  const cur=m.steps[m.cur];
+  $('pK').textContent=m.paused?'일시정지':(m.phase==='ready'?'READY':'ON AIR');
+  $('pTitle').textContent=m.phase==='ready'?'상영 창 대기 중':(cur?cur.label:'본편으로 이동');
+  $('pC').textContent=m.phase==='ready'?'상영 창을 클릭하면 시작됩니다':(m.phase==='ott'?'본편(OTT)으로 넘어갔습니다':'상영 창에서 재생 중');
+  $('cPause').textContent=m.paused?'다시 재생':'일시정지';
+  const waitN=m.steps.filter(x=>x.state==='wait').length;
+  $('qCount').textContent='남은 순서 '+waitN+'개';
+  $('lst').innerHTML=m.steps.map((x,i)=>'<div class="li '+x.state+'"><span class="tag '+(x.k?'t-'+x.k:'t-step')+'">'+x.tag+'</span><span class="st">'+ST[x.state]+(x.k?'':' · '+x.label)+'</span>'+
+    (x.state==='wait'&&x.type!=='ott'?'<button type="button" class="cbtn" data-cut="'+i+'">빼기</button>':x.state==='cut'?'<button type="button" class="cbtn" data-back="'+i+'">되돌리기</button>':'<span></span>')+'</div>').join('');
+  const nowEl=$('lst').querySelector('.now');if(nowEl)nowEl.scrollIntoView({block:'nearest'});
+  document.querySelectorAll('[data-skip]').forEach(b=>{const k=b.dataset.skip;b.disabled=k==='all'?!m.steps.some(x=>x.state!=='done'&&x.state!=='cut'&&x.type!=='ott'):!m.steps.some(x=>x.k===k&&(x.state==='wait'||x.state==='now'))});
+  const live=m.phase!=='ott'&&m.phase!=='ready';
+  $('cPause').disabled=$('cNext').disabled=!live;
+}
+function openPlayer(){
+  save();
+  pwin=window.open(location.pathname+'#play','cgv-player','popup,width=1280,height=760');
+  if(!pwin){$('msg').textContent='새 창이 막혔어요. 주소창 오른쪽의 팝업 차단 아이콘에서 허용해 주세요.';return}
+  setPlaying(true);$('lst').innerHTML='';$('pK').textContent='READY';$('pTitle').textContent='상영 창 여는 중';
+  clearInterval(pollT);pollT=setInterval(()=>{if(!pwin||pwin.closed){clearInterval(pollT);pwin=null;setPlaying(false)}},800);
+}
+if(!PLAYER){
+  bc&&bc.addEventListener('message',e=>{const m=e.data||{};if(m.type==='status'){if(!document.body.classList.contains('playing'))setPlaying(true);renderLive(m)}else if(m.type==='closed'){setPlaying(false)}});
+  $('cPause').addEventListener('click',()=>send({type:'cmd',cmd:'pause'}));
+  $('cNext').addEventListener('click',()=>send({type:'cmd',cmd:'next'}));
+  $('cStop').addEventListener('click',()=>{send({type:'cmd',cmd:'stop'});setTimeout(()=>{try{pwin&&!pwin.closed&&pwin.close()}catch(e){}},400)});
+  $('cFocus').addEventListener('click',()=>{try{pwin&&pwin.focus()}catch(e){}});
+  document.querySelectorAll('[data-skip]').forEach(b=>b.addEventListener('click',()=>send({type:'cmd',cmd:'skip',k:b.dataset.skip})));
+  $('lst').addEventListener('click',e=>{const c=e.target.closest('[data-cut]'),r=e.target.closest('[data-back]');
+    if(c)send({type:'cmd',cmd:'cut',i:+c.dataset.cut});if(r)send({type:'cmd',cmd:'back',i:+r.dataset.back})});
+}
+
+/* ===== 상영 창 ===== */
 let player=null,apiReady=false,apiWait=[];
 window.onYouTubeIframeAPIReady=()=>{apiReady=true;apiWait.forEach(f=>f());apiWait=[]};
-const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
 const whenApi=()=>new Promise(r=>apiReady?r():apiWait.push(r));
-
-let skip=null,running=false,timer=null;
-const wait=ms=>new Promise(r=>{let done=false;const fin=()=>{if(!done){done=true;clearTimeout(timer);r()}};timer=setTimeout(fin,ms);skip=fin});
+let steps=[],cur=-1,phase='ready',paused=false,running=false,skipNow=null;
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
+function status(){send({type:'status',steps:steps.map(x=>({type:x.type,k:x.k,tag:x.tag,label:x.label,state:x.state})),cur,phase,paused})}
 
-async function playYT(id){
-  await whenApi();
+function buildSteps(){
+  const title=$('title').value.trim()||'오늘의 영화';
+  const q={};Object.keys(TYPES).forEach(k=>q[k]=filled(k).map(ytId).filter(Boolean));
+  const L=[];
+  if($('optLobby').checked)L.push({type:'lobby',tag:'입장 화면',label:'입장 화면',sec:Math.max(3,+$('lobbySec').value||15)});
+  if($('optRule').checked)L.push({type:'rule',tag:'관람 수칙',label:'관람 수칙',sec:Math.max(3,+$('ruleSec').value||7)});
+  ['ads','trailers'].forEach(k=>q[k].forEach((id,i)=>L.push({type:'video',k,id,i,n:q[k].length,tag:TYPES[k]+' '+(i+1),label:TYPES[k]+' '+(i+1)+'/'+q[k].length})));
+  L.push({type:'feature',tag:'제목 화면',label:'제목 화면',sec:4.5});
+  q.intro.forEach((id,i)=>L.push({type:'video',k:'intro',id,i,n:q.intro.length,tag:TYPES.intro+' '+(i+1),label:TYPES.intro+' '+(i+1)}));
+  L.push({type:'ott',tag:'본편',label:'본편 (OTT)'});
+  L.forEach(x=>x.state='wait');
+  $('lTitle').textContent=$('fTitle').textContent=$('rTitle').textContent=title;
+  return L;
+}
+/* 일시정지를 지키며 기다리기 (건너뛰면 바로 끝) */
+function hold(ms,tick){
   return new Promise(res=>{
+    let left=ms,done=false;const fin=()=>{if(done)return;done=true;clearInterval(t);res()};
+    skipNow=fin;
+    const t=setInterval(()=>{if(!running)return fin();if(paused)return;left-=100;tick&&tick(left);if(left<=0)fin()},100);
+    tick&&tick(left);
+  });
+}
+async function showScr(id,ms,tick){$(id).classList.add('show');await hold(ms,tick);$(id).classList.remove('show');await pause(700)}
+function playYT(id){
+  return new Promise(async res=>{
+    await whenApi();
     let done=false,watch;
     const fin=()=>{if(done)return;done=true;clearInterval(watch);$('ytbox').classList.remove('show');try{player.stopVideo()}catch(e){}setTimeout(res,600)};
-    skip=fin;
+    skipNow=fin;
     const onState=e=>{if(e.data===YT.PlayerState.ENDED)fin();if(e.data===YT.PlayerState.PLAYING)$('ytbox').classList.add('show')};
     if(!player){
       player=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:id,
         playerVars:{autoplay:1,controls:0,rel:0,iv_load_policy:3,disablekb:1,playsinline:1,fs:0},
-        events:{onReady:e=>{e.target.unMute();e.target.setVolume(100);e.target.playVideo()},onStateChange:e=>player._h&&player._h(e),onError:()=>player._e&&player._e()}});
+        events:{onReady:e=>{e.target.unMute();e.target.setVolume(100);if(!paused)e.target.playVideo()},onStateChange:e=>player._h&&player._h(e),onError:()=>player._e&&player._e()}});
     }else{player.loadVideoById(id)}
     player._h=onState;player._e=fin;
     setTimeout(()=>{if(!done)$('ytbox').classList.add('show')},700);
-    let t0=Date.now();
     watch=setInterval(()=>{
+      if(!running)return fin();
       let st=-1;try{st=player.getPlayerState()}catch(e){}
-      if(st===YT.PlayerState.PLAYING){t0=Date.now();$('ytbox').classList.add('show');return}
-      if(st!==YT.PlayerState.PAUSED&&Date.now()-t0>4000){try{player.playVideo()}catch(e){}}
+      if(paused){if(st===YT.PlayerState.PLAYING)try{player.pauseVideo()}catch(e){};return}
+      if(st===YT.PlayerState.PLAYING){$('ytbox').classList.add('show');return}
+      if(st!==YT.PlayerState.ENDED)try{player.playVideo()}catch(e){}
     },1000);
   });
 }
-
-function vtag(k,i,n){if(!$('optTag').checked)return;const t=$('vtag');t.className='tag t-'+k+' show';t.textContent=TYPES[k]+' '+(i+1)+'/'+n;setTimeout(()=>t.classList.remove('show'),3500)}
-async function screen(id,ms){$(id).classList.add('show');await wait(ms);$(id).classList.remove('show');await pause(900)}
-
-async function lobby(sec){
-  $('sLobby').classList.add('show');
-  for(let s=sec;s>0&&running;s--){
-    $('lCd').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-    let skipped=false;await new Promise(r=>{timer=setTimeout(r,1000);skip=()=>{skipped=true;clearTimeout(timer);r()}});
-    if(skipped)break;
+function vtag(x){if(!$('optTag').checked||x.k==='intro')return;const t=$('vtag');t.className='tag t-'+x.k+' show';t.textContent=x.label;setTimeout(()=>t.classList.remove('show'),3500)}
+async function runSteps(){
+  running=true;phase='play';
+  for(cur=0;cur<steps.length&&running;cur++){
+    const x=steps[cur];
+    if(x.state==='cut')continue;
+    x.state='now';status();
+    if(x.type==='lobby')await showScr('sLobby',x.sec*1000,l=>{const s=Math.ceil(Math.max(0,l)/1000);$('lCd').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')});
+    else if(x.type==='rule')await showScr('sManner',x.sec*1000);
+    else if(x.type==='feature')await showScr('sFeature',x.sec*1000);
+    else if(x.type==='video'){vtag(x);await playYT(x.id)}
+    else if(x.type==='ott'){
+      phase='ott';status();
+      const ott=$('ott').value.trim();
+      $('lights').classList.add('on');
+      if(ott){await pause(300);location.href=ott;return}
+      x.state='done';status();running=false;return;
+    }
+    if(x.state==='now')x.state='done';
+    status();
   }
-  $('sLobby').classList.remove('show');await pause(900);
 }
-
-async function run(){
-  const title=$('title').value.trim()||'오늘의 영화';
-  const q={};Object.keys(TYPES).forEach(k=>q[k]=filled(k).map(ytId).filter(Boolean));
-  const ott=$('ott').value.trim();
-  $('lTitle').textContent=$('fTitle').textContent=title;
-  running=true;$('setup').style.display='none';$('stage').classList.add('on');
-  try{await document.documentElement.requestFullscreen()}catch(e){}
-  if($('optLobby').checked)await lobby(Math.max(3,+$('lobbySec').value||15));
-  if(running&&$('optRule').checked)await screen('sManner',Math.max(3,+$('ruleSec').value||7)*1000);
-  for(const k of ['ads','trailers'])for(let i=0;i<q[k].length&&running;i++){vtag(k,i,q[k].length);await playYT(q[k][i])}
-  if(!running)return;
-  $('sFeature').classList.add('show');await wait(4500);
-  $('sFeature').classList.remove('show');await pause(900);
-  for(let i=0;i<q.intro.length&&running;i++)await playYT(q.intro[i]);
-  if(!running)return;
-  $('lights').classList.add('on');
-  if(ott)location.href=ott;else stop();
+function togglePause(){
+  if(phase!=='play')return;
+  paused=!paused;
+  try{if(player){paused?player.pauseVideo():player.playVideo()}}catch(e){}
+  status();
 }
-function stop(){
-  running=false;if(skip)skip();try{player&&player.stopVideo()}catch(e){}
-  document.querySelectorAll('.scr,#ytbox,#vtag,#lights').forEach(e=>e.classList.remove('show','on'));
-  $('stage').classList.remove('on');$('setup').style.display='';
-  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+function stopAll(){running=false;try{skipNow&&skipNow()}catch(e){};send({type:'closed'});try{window.close()}catch(e){}}
+function cmd(m){
+  if(m.cmd==='pause')togglePause();
+  else if(m.cmd==='next'){if(paused)togglePause();skipNow&&skipNow()}
+  else if(m.cmd==='stop')stopAll();
+  else if(m.cmd==='cut'){const x=steps[m.i];if(x&&x.state==='wait'&&x.type!=='ott'){x.state='cut';status()}}
+  else if(m.cmd==='back'){const x=steps[m.i];if(x&&x.state==='cut'&&m.i>cur){x.state='wait';status()}else if(x&&x.state==='cut'){status()}}
+  else if(m.cmd==='skip'){
+    steps.forEach((x,i)=>{if(i>cur&&x.state==='wait'&&x.type!=='ott'&&(m.k==='all'||x.k===m.k))x.state='cut'});
+    const c=steps[cur];
+    if(c&&c.state==='now'&&c.type!=='ott'&&(m.k==='all'||c.k===m.k)){c.state='cut';if(paused)togglePause();skipNow&&skipNow()}
+    status();
+  }
+}
+function initPlayer(){
+  document.title='CGV — 상영 창';
+  $('setup').style.display='none';$('stage').classList.add('on');$('stage').style.cursor='pointer';
+  const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
+  steps=buildSteps();
+  $('ready').classList.add('show');status();
+  const start=async()=>{
+    if(phase!=='ready')return;
+    $('stage').style.cursor='none';
+    try{await document.documentElement.requestFullscreen()}catch(e){}
+    $('ready').classList.remove('show');await pause(700);
+    runSteps();
+  };
+  $('ready').addEventListener('click',start);
+  bc&&bc.addEventListener('message',e=>{const m=e.data||{};if(m.type==='cmd')cmd(m)});
+  window.addEventListener('beforeunload',()=>{if(phase!=='ott')send({type:'closed'})});
+  setInterval(status,3000);
+  let escAt=0;
+  document.addEventListener('keydown',e=>{
+    if(phase==='ready'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();start();return}
+    if(e.key==='ArrowRight'){e.preventDefault();cmd({cmd:'next'})}
+    else if(e.key===' '){e.preventDefault();togglePause()}
+    else if(e.key==='Escape'){const n=Date.now();if(n-escAt<1500)stopAll();escAt=n}
+  });
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)escAt=Date.now()});
 }
 
 $('f').addEventListener('submit',e=>{
@@ -384,20 +536,14 @@ $('f').addEventListener('submit',e=>{
   const bad=all.filter(u=>!ytId(u));
   if(bad.length){$('msg').textContent='유튜브 링크가 아닌 칸이 '+bad.length+'개 있어요. 빨간 칸을 확인해 주세요.';return}
   if(!$('ott').value.trim()&&!all.length){$('msg').textContent='영상 링크나 본편 OTT 링크를 넣어 주세요.';return}
-  $('msg').textContent='';save();run();
+  $('msg').textContent='';
+  if(pwin&&!pwin.closed){pwin.focus();return}
+  openPlayer();
 });
-
-let escAt=0;
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&$('guide').classList.contains('on')){closeG();return}
-  if(!running)return;
-  if(e.key==='ArrowRight'){e.preventDefault();skip&&skip()}
-  else if(e.key===' '){e.preventDefault();try{player.getPlayerState()===1?player.pauseVideo():player.playVideo()}catch(x){}}
-  else if(e.key==='Escape'){const n=Date.now();if(n-escAt<1500)stop();escAt=n}
-});
-document.addEventListener('fullscreenchange',()=>{if(running&&!document.fullscreenElement)escAt=Date.now()});
+document.addEventListener('keydown',e=>{if(!PLAYER&&e.key==='Escape'&&$('guide').classList.contains('on'))closeG()});
 
 load();renderQueue();renderMeta();
+if(PLAYER)initPlayer();
 }
 </script>
 </body>
