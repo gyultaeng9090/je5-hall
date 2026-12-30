@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-30-04">
+<meta name="build" content="2026-12-30-05">
 <title>8층 강당 — 제5재난대응국</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1320">
+<link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--bg:#0d1320;--pn:#151f31;--pn2:#1a2538;--ln:#26324a;--ln2:#33415e;--ink:#e3e8f1;--dim:#8a96ab;--dim2:#66728a;--red:#c4372f;--chip:#d9e1ee;--field:#0f1726}
@@ -42,14 +45,14 @@ button,input{font:inherit;color:inherit}
 .wt .dot::after{content:"";width:5px;height:5px;border-radius:50%;background:#9aa6bb}
 .wt .sp{flex:1}
 .onair{color:#e0453b;font-size:12px;font-weight:600}
-.wb{padding:14px 16px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.wb{padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
 .lbl{display:block;font-size:13px;font-weight:600;color:#c9d1de;margin-bottom:2px}
 .help{font-size:12px;color:var(--dim);margin:0 0 6px}
 .f{width:100%;height:40px;border:1px solid var(--ln);background:var(--field);border-radius:6px;padding:0 12px;font-size:14px;outline:none}
 .f::placeholder{color:var(--dim2)}
 .f:focus{border-color:#7f8ba1}
 .f.bad{border-color:var(--red)}
-.screen{flex:none;height:118px;border-radius:6px;background:linear-gradient(160deg,#1b2740,#0e1524);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid var(--ln)}
+.screen{flex:none;height:92px;border-radius:6px;background:linear-gradient(160deg,#1b2740,#0e1524);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid var(--ln)}
 .screen .k{font-size:11px;letter-spacing:.2em;color:var(--dim)}
 .screen .v{font-size:30px;font-weight:800;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .screen .c{font-size:12px;color:var(--dim)}
@@ -67,6 +70,15 @@ button,input{font:inherit;color:inherit}
 .btn.ghost{background:transparent;border:1px solid var(--ln2);color:#c9d1de}
 .btn.ghost:hover{border-color:#7f8ba1}
 .btn:focus-visible,.add:focus-visible,.del:focus-visible{outline:2px solid #9fb0cb;outline-offset:2px}
+.keys{margin-top:auto;border:1px solid var(--ln);border-radius:6px;background:#121b2c;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.kt{font-size:12px;font-weight:600;color:#c9d1de}
+.kg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+.ki{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);min-height:24px}
+.ki span{margin-left:2px}
+.kn{font-size:12px;color:var(--dim2);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.kn kbd{height:20px;min-width:20px}
+.keys + #msg + .btns,.keys ~ .btns{margin-top:0}
+#msg:empty{display:none}
 #msg{margin:0;min-height:18px;font-size:13px;color:#f08a80;text-align:center}
 /* 송출 대기열 */
 .qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -195,6 +207,15 @@ body.playing #upd{display:none}
           <label class="opt"><input type="checkbox" id="optRule"><div><b>관람 수칙</b><span>광고 전에 무음·마이크 끄기 안내를 정한 시간만큼 띄웁니다.</span></div><div class="sec"><input type="number" id="ruleSec" min="3" max="60" value="7">초</div></label>
           <label class="opt"><input type="checkbox" id="optTag" checked><div><b>영상 이름표</b><span>영상이 시작될 때 왼쪽 위에 ‘광고 1/3’처럼 잠깐 표시합니다.</span></div><div></div></label>
         </div>
+        <div class="keys">
+          <div class="kt">단축키 — 상영 창에서 누르세요</div>
+          <div class="kg">
+            <div class="ki"><kbd>→</kbd><span>다음으로 넘기기</span></div>
+            <div class="ki"><kbd>Space</kbd><span>일시정지 / 다시 재생</span></div>
+            <div class="ki"><kbd>F</kbd><span>전체화면 (본편에서도 F)</span></div>
+            <div class="ki"><kbd>Esc</kbd><kbd>Esc</kbd><span>두 번 누르면 상영 중단</span></div>
+          </div>
+        </div>
         <p id="msg"></p>
         <div class="btns">
           <button type="submit" class="btn pri" id="start">▶&nbsp;상영 개시</button>
@@ -257,7 +278,8 @@ body.playing #upd{display:none}
       <ol>
         <li>상영작 제목과 본편 OTT 링크를 넣습니다.<br><span>OTT 링크는 영화 재생 화면의 주소창 주소입니다.</span></li>
         <li>송출 대기열에 광고·예고편·시작 영상 유튜브 링크를 넣습니다.<br><span>시작 영상은 본편 바로 직전에 나오는 영상입니다.</span></li>
-        <li><b>상영 개시</b>를 누르면 상영용 새 창이 열립니다. 디스코드에서 그 창을 화면 공유한 뒤, 창을 클릭하면 시작됩니다.<br><span>크롬·디스코드 하드웨어 가속을 꺼야 OTT 화면이 검게 나오지 않습니다.</span></li>
+        <li><b>주소창 없는 상영 창:</b> 크롬 주소창 오른쪽의 <b>앱 설치</b> 아이콘(또는 메뉴 → 전송, 저장 및 공유 → 앱으로 설치)으로 한 번 설치하면, 설치된 ‘8층 강당 상영 창’이 주소창 없이 열립니다. 상영 창 앱을 먼저 켜 두고 <b>상영 개시</b>를 누르면 그 창에서 상영됩니다.<br><span>앱을 켜 두지 않으면 일반 새 창(주소창 있음)이 열립니다.</span></li>
+        <li><b>상영 개시</b>를 누르면 상영 창이 준비됩니다. 디스코드에서 그 창을 화면 공유한 뒤, 창을 클릭하면 시작됩니다.<br><span>크롬·디스코드 하드웨어 가속을 꺼야 OTT 화면이 검게 나오지 않습니다.</span></li>
         <li>상영 중에는 이 화면에서 일시정지·다음으로·광고 건너뛰기·바로 본편·상영 중단을 할 수 있고, 남은 영상을 하나씩 뺄 수도 있습니다.</li>
         <li>본편(OTT)으로 넘어가면 전체화면이 풀리니 <kbd>F</kbd> 키를 눌러 주세요.</li>
         <li>상영 창에서도 <kbd>→</kbd> 다음으로 · <kbd>Space</kbd> 일시정지 · <kbd>Esc</kbd> 두 번 상영 중단이 됩니다.</li>
@@ -398,18 +420,26 @@ function renderLive(m){
   const live=m.phase!=='ott'&&m.phase!=='ready';
   $('cPause').disabled=$('cNext').disabled=!live;
 }
+let armed=false,lastBeat=0;
+const playerConnected=()=>Date.now()-lastBeat<5000;
 function openPlayer(){
-  save();
+  save();armed=true;
+  if(playerConnected()&&!(pwin&&!pwin.closed)){
+    send({type:'cmd',cmd:'refresh'});
+    setPlaying(true);$('lst').innerHTML='';$('pK').textContent='READY';$('pTitle').textContent='상영 창 대기 중';
+    return;
+  }
   pwin=window.open(location.pathname+'#play','cgv-player','popup,width=1280,height=760');
   if(!pwin){$('msg').textContent='새 창이 막혔어요. 주소창 오른쪽의 팝업 차단 아이콘에서 허용해 주세요.';return}
   setPlaying(true);$('lst').innerHTML='';$('pK').textContent='READY';$('pTitle').textContent='상영 창 여는 중';
   clearInterval(pollT);pollT=setInterval(()=>{if(!pwin||pwin.closed){clearInterval(pollT);pwin=null;setPlaying(false)}},800);
 }
 if(!PLAYER){
-  bc&&bc.addEventListener('message',e=>{const m=e.data||{};if(m.type==='status'){if(!document.body.classList.contains('playing'))setPlaying(true);renderLive(m)}else if(m.type==='closed'){setPlaying(false)}});
+  bc&&bc.addEventListener('message',e=>{const m=e.data||{};if(m.type==='status'){lastBeat=Date.now();updConn();if(m.phase!=='ready')armed=true;if(!armed)return;if(!document.body.classList.contains('playing'))setPlaying(true);renderLive(m)}else if(m.type==='closed'){armed=false;setPlaying(false)}});
+  const updConn=()=>{if(!document.body.classList.contains('playing'))$('onair').textContent=playerConnected()?'● 상영 창 연결됨':'● STANDBY'};setInterval(updConn,2000);
   $('cPause').addEventListener('click',()=>send({type:'cmd',cmd:'pause'}));
   $('cNext').addEventListener('click',()=>send({type:'cmd',cmd:'next'}));
-  $('cStop').addEventListener('click',()=>{send({type:'cmd',cmd:'stop'});setTimeout(()=>{try{pwin&&!pwin.closed&&pwin.close()}catch(e){}},400)});
+  $('cStop').addEventListener('click',()=>{send({type:'cmd',cmd:'stop'});armed=false;setTimeout(()=>{try{pwin&&!pwin.closed&&pwin.close()}catch(e){};setPlaying(false)},400)});
   $('cFocus').addEventListener('click',()=>{try{pwin&&pwin.focus()}catch(e){}});
   document.querySelectorAll('[data-skip]').forEach(b=>b.addEventListener('click',()=>send({type:'cmd',cmd:'skip',k:b.dataset.skip})));
   $('lst').addEventListener('click',e=>{const c=e.target.closest('[data-cut]'),r=e.target.closest('[data-back]');
@@ -497,7 +527,7 @@ function togglePause(){
   try{if(player){paused?player.pauseVideo():player.playVideo()}}catch(e){}
   status();
 }
-function stopAll(){running=false;try{skipNow&&skipNow()}catch(e){};send({type:'closed'});try{window.close()}catch(e){}}
+function stopAll(){running=false;try{skipNow&&skipNow()}catch(e){};send({type:'closed'});if(window.opener){try{window.close()}catch(e){}}else{setTimeout(()=>location.reload(),300)}}
 function cmd(m){
   if(m.cmd==='pause')togglePause();
   else if(m.cmd==='next'){if(paused)togglePause();skipNow&&skipNow()}
@@ -520,12 +550,13 @@ function initPlayer(){
   const start=async()=>{
     if(phase!=='ready')return;
     $('stage').style.cursor='none';
-    try{await document.documentElement.requestFullscreen()}catch(e){}
+    load();steps=buildSteps();
     $('ready').classList.remove('show');await pause(700);
     runSteps();
   };
   $('ready').addEventListener('click',start);
-  bc&&bc.addEventListener('message',e=>{const m=e.data||{};if(m.type==='cmd')cmd(m)});
+  bc&&bc.addEventListener('message',e=>{const m=e.data||{};if(m.type==='cmd'){if(m.cmd==='refresh'){if(phase==='ready'){load();steps=buildSteps();status()}else if(phase==='ott'){location.reload()}}else cmd(m)}});
+  window.addEventListener('storage',()=>{if(phase==='ready'){load();steps=buildSteps();status()}});
   window.addEventListener('beforeunload',()=>{if(phase!=='ott')send({type:'closed'})});
   setInterval(status,3000);
   let escAt=0;
@@ -533,6 +564,7 @@ function initPlayer(){
     if(phase==='ready'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();start();return}
     if(e.key==='ArrowRight'){e.preventDefault();cmd({cmd:'next'})}
     else if(e.key===' '){e.preventDefault();togglePause()}
+    else if(e.key==='f'||e.key==='F'||e.key==='ㄹ'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}
     else if(e.key==='Escape'){const n=Date.now();if(n-escAt<1500)stopAll();escAt=n}
   });
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)escAt=Date.now()});
