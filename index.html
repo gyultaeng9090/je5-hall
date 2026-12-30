@@ -4,153 +4,225 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CGV</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--bg:#0c0a0b;--panel:#17131a;--line:#2c2530;--ink:#f3ece4;--dim:#a99ea3;--red:#b3122e;--gold:#e8c37a}
+:root{--bg:#0d1320;--pn:#151f31;--pn2:#1a2538;--ln:#26324a;--ln2:#33415e;--ink:#e3e8f1;--dim:#8a96ab;--dim2:#66728a;--red:#c4372f;--chip:#d9e1ee;--field:#0f1726}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif}
-button,input,textarea{font:inherit;color:inherit}
-/* 설정 화면 */
-#setup{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:48px 20px 64px;
-  background:radial-gradient(ellipse 80% 45% at 50% 0,#3a0a16 0,transparent 70%),var(--bg)}
-.brand{font-family:"Gowun Batang",serif;font-size:44px;line-height:1.05;margin:0 0 6px;text-align:center;letter-spacing:.02em}
-.sub{color:var(--dim);margin:0 0 32px;text-align:center}
-.wrap{width:100%;max-width:880px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
-.card.full{grid-column:1/-1}
-label{display:block;font-weight:700;margin-bottom:8px}
-.hint{color:var(--dim);font-size:13px;margin:6px 0 0}
-input[type=text],input[type=number],textarea{width:100%;background:#0f0c10;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;outline:none}
-input:focus,textarea:focus{border-color:var(--gold)}
-.list{display:flex;flex-direction:column;gap:8px}
-.it{display:grid;grid-template-columns:50px minmax(0,1fr) 50px;gap:8px;align-items:stretch}
-.no{display:flex;align-items:center;justify-content:center;border-radius:10px;background:#221b25;color:var(--dim);font-size:14px;line-height:1}
-.del,.add{display:flex;align-items:center;justify-content:center;border-radius:10px;background:transparent;color:var(--dim);cursor:pointer;line-height:1}
-.del{border:1px solid var(--line)}
-.del svg{width:14px;height:14px}
-.add{width:100%;height:44px;margin-top:10px;border:1px dashed var(--line);font-size:15px}
-.del:hover,.add:hover{color:var(--ink);border-color:var(--gold)}
-.it input.bad{border-color:var(--red)}
-.row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-.chk{display:flex;align-items:center;gap:10px;font-weight:500;margin:0;cursor:pointer}
-.chk input{width:20px;height:20px;accent-color:var(--red)}
-.num{display:flex;align-items:center;gap:10px;font-weight:500;margin:0}
-.num input{width:84px;text-align:center}
-.order{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}
-.step{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border-radius:999px;background:#221b25;border:1px solid var(--line);font-size:14px;line-height:1}
-.arrow{color:var(--dim);display:inline-flex;align-items:center;height:36px}
-.go{grid-column:1/-1;display:flex;justify-content:center;margin-top:8px}
-#start{height:60px;padding:0 48px;border:0;border-radius:999px;background:var(--red);font-size:19px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:1;box-shadow:0 8px 30px #b3122e55}
-#start:hover{background:#c8173a}#start:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-#msg{grid-column:1/-1;text-align:center;color:var(--gold);min-height:24px;margin:0}
-.guide{text-align:center;color:var(--dim);font-size:15px}
-.guide p{margin:6px 0}
-.guide .gt{color:var(--ink);font-weight:700;margin:0 0 10px}
-kbd{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 6px;background:#1d1720;color:var(--ink)}
-@media(max-width:700px){.wrap{grid-template-columns:minmax(0,1fr)}.brand{font-size:34px}}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Pretendard Variable","Pretendard","Noto Sans KR",system-ui,sans-serif;
+  background-image:linear-gradient(#ffffff05 1px,transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px);background-size:32px 32px}
+button,input{font:inherit;color:inherit}
+#setup{min-height:100%;display:flex;flex-direction:column}
+@media(min-width:981px) and (min-height:720px){#setup{height:100vh}.main{min-height:0}.win{min-height:0}.wb{overflow:auto}}
+/* 배너 */
+.banner{position:relative;overflow:hidden;display:flex;align-items:center;gap:28px;padding:16px max(4vw,24px);
+  background:radial-gradient(ellipse 50% 140% at 88% 50%,#1e2e4e 0,transparent 70%),linear-gradient(#111b2e,#0e1626);border-bottom:1px solid var(--ln)}
+.banner::after{content:"";position:absolute;right:-60px;top:50%;width:300px;height:300px;transform:translateY(-50%);border-radius:50%;border:1px solid #ffffff0d;box-shadow:0 0 0 30px #ffffff05,0 0 0 31px #ffffff0a}
+.seal{width:78px;height:78px;flex:none;border-radius:50%;border:2px solid #7f8ba1;display:flex;align-items:center;justify-content:center}
+.seal b{width:56px;height:56px;border-radius:50%;border:1px solid #56627a;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#c9d1de;letter-spacing:.02em}
+.btxt .t1{color:#aab6ca;font-weight:600;font-size:14px}
+.btxt h1{margin:0;font-size:38px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.btxt .t2{color:var(--dim);font-size:14px}
+.bnow{margin-left:auto;position:relative;z-index:1;border-left:1px solid var(--ln2);padding-left:28px;min-width:260px}
+.bnow .k{font-size:13px;color:var(--dim)}
+.bnow .v{font-size:24px;font-weight:800;margin:2px 0;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bnow .c{font-size:13px;color:var(--dim)}
+/* 특수안전문자 */
+.alert{display:flex;align-items:center;height:42px;background:#0f1726;border-bottom:1px solid var(--ln);overflow:hidden}
+.alert .tg{height:100%;display:flex;align-items:center;gap:8px;padding:0 18px;background:var(--red);color:#fff;font-weight:700;font-size:14px;flex:none}
+.alert .tg i{width:6px;height:6px;border-radius:50%;background:#fff}
+.alert .tx{padding-left:18px;color:#cfd6e2;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alert .tx b{color:var(--dim);font-weight:500;margin-right:12px}
+/* 본문 */
+.main{flex:1;display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:22px;padding:18px max(4vw,24px) 20px;max-width:1440px;width:100%;margin:0 auto}
+.win{background:var(--pn);border:1px solid var(--ln2);border-radius:8px;box-shadow:0 18px 40px #0006;display:flex;flex-direction:column;overflow:hidden}
+.wt{height:38px;flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--pn2);border-bottom:1px solid var(--ln);font-size:13px;color:#c9d1de}
+.wt .dot{width:16px;height:16px;border-radius:50%;border:1.5px solid #9aa6bb;display:flex;align-items:center;justify-content:center;flex:none}
+.wt .dot::after{content:"";width:5px;height:5px;border-radius:50%;background:#9aa6bb}
+.wt .sp{flex:1}
+.onair{color:#e0453b;font-size:12px;font-weight:600}
+.wb{padding:14px 16px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.lbl{display:block;font-size:13px;font-weight:600;color:#c9d1de;margin-bottom:2px}
+.help{font-size:12px;color:var(--dim);margin:0 0 6px}
+.f{width:100%;height:40px;border:1px solid var(--ln);background:var(--field);border-radius:6px;padding:0 12px;font-size:14px;outline:none}
+.f::placeholder{color:var(--dim2)}
+.f:focus{border-color:#7f8ba1}
+.f.bad{border-color:var(--red)}
+.screen{flex:none;height:118px;border-radius:6px;background:linear-gradient(160deg,#1b2740,#0e1524);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid var(--ln)}
+.screen .k{font-size:11px;letter-spacing:.2em;color:var(--dim)}
+.screen .v{font-size:30px;font-weight:800;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.screen .c{font-size:12px;color:var(--dim)}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 10px;border:1px solid var(--ln);border-radius:6px;background:#121b2c;cursor:pointer}
+.opt input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#9fb0cb}
+.opt b{display:block;font-size:13px;font-weight:600}
+.opt span{display:block;font-size:12px;color:var(--dim)}
+.sec{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dim)}
+.sec input{width:60px;height:30px;text-align:center;border:1px solid var(--ln);background:var(--field);border-radius:5px;outline:none}
+.btns{display:flex;gap:8px;margin-top:auto}
+.btn{height:44px;padding:0 20px;border-radius:6px;border:0;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;line-height:1;cursor:pointer}
+.btn.pri{flex:1;background:var(--chip);color:#111a2a;box-shadow:inset 0 -2px 0 #9fb0cb}
+.btn.pri:hover{background:#e8eef7}
+.btn.ghost{background:transparent;border:1px solid var(--ln2);color:#c9d1de}
+.btn.ghost:hover{border-color:#7f8ba1}
+.btn:focus-visible,.add:focus-visible,.del:focus-visible{outline:2px solid #9fb0cb;outline-offset:2px}
+#msg{margin:0;min-height:18px;font-size:13px;color:#f08a80;text-align:center}
+/* 송출 대기열 */
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flow{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dim)}
+.tag{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 8px;border-radius:4px;font-size:12px;font-weight:600;line-height:1;white-space:nowrap}
+.t-ads{background:#3a2a1f;color:#e8b98a}.t-trailers{background:#1f3046;color:#9cc0ec}.t-intro{background:#2c2440;color:#c4b2ec}
+.queue{flex:1;min-height:120px;overflow:auto;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding-right:4px}
+.queue::-webkit-scrollbar{width:8px}.queue::-webkit-scrollbar-thumb{background:#33415e;border-radius:4px}.queue::-webkit-scrollbar-track{background:transparent}
+.grp{padding:10px 0 4px}
+.gh{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);margin-bottom:6px}
+.gh b{color:#c9d1de;font-size:13px}
+.it{display:grid;grid-template-columns:86px minmax(0,1fr) 40px;gap:8px;align-items:center;margin-bottom:6px}
+.del{height:40px;border:1px solid var(--ln);border-radius:6px;background:transparent;color:var(--dim);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.del svg{width:12px;height:12px}
+.del:hover{color:var(--ink);border-color:#7f8ba1}
+.adds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.add{height:40px;border:1px dashed var(--ln2);border-radius:6px;background:transparent;color:#c9d1de;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.add:hover{border-color:#7f8ba1;background:#ffffff05}
+.order{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.step{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 10px;border-radius:4px;background:#1d2940;color:#c9d1de;font-size:12px;line-height:1}
+.arr{color:var(--dim2);font-size:12px}
+/* 사용 안내 창 */
+#guide{position:fixed;inset:0;background:#05080fcc;display:none;align-items:center;justify-content:center;z-index:5;padding:20px}
+#guide.on{display:flex}
+#guide .win{width:min(560px,100%)}
+#guide ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+#guide ol span{color:var(--dim);font-size:13px}
+kbd{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 6px;border:1px solid var(--ln2);border-radius:4px;background:#1d2940;font-size:12px;line-height:1}
+.x{background:none;border:0;color:var(--dim);cursor:pointer;font-size:16px;line-height:1;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+@media(max-width:980px){.main{grid-template-columns:minmax(0,1fr)}.bnow{display:none}.queue{max-height:none;overflow:visible}}
+@media(max-width:600px){.banner{gap:16px}.seal{width:64px;height:64px}.seal b{width:46px;height:46px;font-size:15px}.btxt h1{font-size:34px}.adds{grid-template-columns:minmax(0,1fr)}.it{grid-template-columns:72px minmax(0,1fr) 40px}}
 /* 상영 화면 */
-#stage{position:fixed;inset:0;background:#000;display:none;cursor:none}
+#stage{position:fixed;inset:0;background:#0b101b;display:none;cursor:none}
 #stage.on{display:block}
 #ytbox{position:absolute;inset:0;opacity:0;transition:opacity .6s}
 #ytbox.show{opacity:1}
 #ytbox iframe{width:100%;height:100%;border:0}
-#tag{position:absolute;top:28px;left:32px;font-size:15px;letter-spacing:.06em;color:#fff;background:#0009;padding:6px 14px;border-radius:6px;opacity:0;transition:opacity .5s;pointer-events:none}
-#tag.show{opacity:1}
-.scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;transition:opacity .9s;pointer-events:none;padding:5vw}
+#vtag{position:absolute;top:26px;left:30px;opacity:0;transition:opacity .5s;pointer-events:none;height:30px;padding:0 12px;font-size:14px}
+#vtag.show{opacity:1}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;transition:opacity .9s;pointer-events:none;padding:5vw;
+  background:radial-gradient(ellipse 60% 70% at 50% 45%,#1a2846 0,#0b101b 75%)}
 .scr.show{opacity:1}
-.lobby{background:radial-gradient(ellipse 70% 60% at 50% 40%,#2a0811 0,#000 75%)}
-.lobby .now{color:var(--gold);font-size:clamp(16px,1.6vw,24px);letter-spacing:.3em;margin-bottom:2vh}
-.lobby h2{font-family:"Gowun Batang",serif;font-size:clamp(40px,6vw,96px);line-height:1.1;margin:0 0 4vh;text-wrap:balance}
-.lobby .soon{color:var(--dim);font-size:clamp(16px,1.5vw,22px)}
-.lobby .cd{font-family:"Gowun Batang",serif;font-size:clamp(28px,3vw,44px);color:#fff;margin-top:2vh}
-.manner{background:#000}
-.manner h3{font-family:"Gowun Batang",serif;font-size:clamp(28px,3.4vw,52px);margin:0 0 5vh}
-.mlist{display:flex;gap:4vw;justify-content:center;flex-wrap:wrap}
-.mi{width:clamp(150px,15vw,230px);display:flex;flex-direction:column;align-items:center;gap:2vh}
-.mi svg{width:clamp(72px,7vw,110px);height:auto}
-.mi span{font-size:clamp(15px,1.4vw,21px);line-height:1.4}
-.feature{background:#000}
-.feature .lab{color:var(--gold);letter-spacing:.4em;font-size:clamp(14px,1.3vw,20px);margin-bottom:3vh}
-.feature h2{font-family:"Gowun Batang",serif;font-size:clamp(36px,5vw,84px);margin:0;line-height:1.1}
-.feature .tip{color:#777;margin-top:6vh;font-size:clamp(13px,1.1vw,17px)}
-#lights{position:absolute;inset:0;background:#000;opacity:0;transition:opacity 2.5s;pointer-events:none}
+.scr .seal{width:110px;height:110px;margin-bottom:3vh}.scr .seal b{width:80px;height:80px;font-size:24px}
+.scr .k{color:#aab6ca;font-size:clamp(14px,1.3vw,20px);font-weight:600;letter-spacing:.2em}
+.scr h2{margin:1.5vh 0 3vh;font-size:clamp(40px,6vw,96px);line-height:1.1;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.scr .c{color:var(--dim);font-size:clamp(15px,1.4vw,21px)}
+.cd{margin-top:2.5vh;display:inline-flex;align-items:center;justify-content:center;height:clamp(40px,4vw,56px);padding:0 18px;border-radius:6px;background:var(--chip);color:#111a2a;font-weight:800;font-size:clamp(24px,2.4vw,36px);line-height:1;font-variant-numeric:tabular-nums}
+.mwin{width:min(760px,90vw);text-align:left}
+.mwin .wt{height:46px;font-size:15px}
+.mrow{display:flex;align-items:center;gap:18px;padding:18px 26px;border-bottom:1px solid var(--ln);font-size:clamp(16px,1.5vw,22px)}
+.mrow:last-child{border-bottom:0}
+.mrow .tag{height:30px;padding:0 12px;font-size:14px;flex:none;background:#24314a;color:#c9d1de}
+#sAlert{position:absolute;left:0;right:0;top:0}
+#lights{position:absolute;inset:0;background:#0b101b;opacity:0;transition:opacity 1.6s;pointer-events:none}
 #lights.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.scr,#ytbox,#lights{transition:none}}
 </style>
 </head>
 <body>
-<main id="setup">
-  <h1 class="brand">CGV</h1>
-  <p class="sub">광고 · 예고편이 끝나면 영화가 자동으로 이어집니다</p>
-  <form class="wrap" id="f">
-    <div class="card full">
-      <label for="title">오늘의 상영작</label>
-      <input type="text" id="title" placeholder="예: 인터스텔라">
+<div id="setup">
+  <header class="banner">
+    <div class="seal"><b>CGV</b></div>
+    <div class="btxt">
+      <div class="t1">별관 1층 상영실</div>
+      <h1>CGV</h1>
+      <div class="t2">광고와 예고편이 끝나면 본편이 자동으로 이어집니다.</div>
     </div>
-    <div class="card full">
-      <label for="ads">광고 영상</label>
-      <textarea id="ads" hidden></textarea><div class="list" data-for="ads"></div>
-      <button type="button" class="add" data-for="ads">+ 광고 추가</button>
-      <p class="hint">위에서부터 순서대로 재생됩니다</p>
+    <div class="bnow">
+      <div class="k">오늘의 상영작</div>
+      <div class="v" id="bTitle">미정</div>
+      <div class="c" id="bCount">광고 0 · 예고편 0 · 시작 영상 0</div>
     </div>
-    <div class="card full">
-      <label for="trailers">예고편</label>
-      <textarea id="trailers" hidden></textarea><div class="list" data-for="trailers"></div>
-      <button type="button" class="add" data-for="trailers">+ 예고편 추가</button>
-      <p class="hint">광고가 끝난 뒤 순서대로 재생됩니다</p>
-    </div>
-    <div class="card full">
-      <label for="intro">영화 시작 영상</label>
-      <textarea id="intro" hidden></textarea><div class="list" data-for="intro"></div>
-      <button type="button" class="add" data-for="intro">+ 시작 영상 추가</button>
-      <p class="hint">본 영화가 열리기 바로 직전에 재생됩니다</p>
-    </div>
-    <div class="card full">
-      <label for="ott">본 영화 OTT 링크</label>
-      <input type="text" id="ott" placeholder="예: https://www.netflix.com/watch/80000000">
-      <p class="hint">OTT에서 영화 재생 화면을 연 뒤 주소창의 주소를 그대로 붙여 넣어 주세요</p>
-    </div>
-    <div class="card full">
-      <div class="row" style="justify-content:center">
-        <label class="chk"><input type="checkbox" id="optLobby" checked>입장 화면</label>
-        <label class="num">입장 대기 <input type="number" id="lobbySec" min="3" max="600" value="15">초</label>
-        <label class="chk"><input type="checkbox" id="optManner" checked>관람 안내</label>
-        <label class="chk"><input type="checkbox" id="optTag" checked>광고/예고편 표시</label>
+  </header>
+  <div class="alert"><div class="tg"><i></i>특수안전문자</div><div class="tx" id="alertTx"></div></div>
+
+  <form class="main" id="f">
+    <section class="win">
+      <div class="wt"><span class="dot"></span>당직실 상영기 — 상영 준비<span class="sp"></span><span class="onair">● STANDBY</span></div>
+      <div class="wb">
+        <div class="screen"><div class="k">NOW SHOWING</div><div class="v" id="pTitle">CGV</div><div class="c">상영 개시를 누르면 이 화면부터 시작됩니다</div></div>
+        <div>
+          <label class="lbl" for="title">오늘의 상영작</label>
+          <p class="help">입장 화면과 위쪽 배너에 크게 보이는 영화 제목입니다.</p>
+          <input class="f" type="text" id="title" placeholder="예: 인터스텔라">
+        </div>
+        <div>
+          <label class="lbl" for="ott">본편 OTT 링크</label>
+          <p class="help">영화 재생 화면의 주소창 주소를 붙여 넣으세요. 영상이 다 끝나면 이 주소로 넘어갑니다.</p>
+          <input class="f" type="text" id="ott" placeholder="예: https://www.netflix.com/watch/80000000">
+        </div>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" id="optLobby" checked><div><b>입장 화면</b><span>제목과 카운트다운을 보여 주며 사람들이 모일 때까지 기다립니다.</span></div><div class="sec"><input type="number" id="lobbySec" min="3" max="600" value="15">초</div></label>
+          <label class="opt"><input type="checkbox" id="optRule"><div><b>관람 수칙</b><span>광고 전에 무음·마이크 끄기 안내를 정한 시간만큼 띄웁니다.</span></div><div class="sec"><input type="number" id="ruleSec" min="3" max="60" value="7">초</div></label>
+          <label class="opt"><input type="checkbox" id="optTag" checked><div><b>영상 이름표</b><span>영상이 시작될 때 왼쪽 위에 ‘광고 1/3’처럼 잠깐 표시합니다.</span></div><div></div></label>
+        </div>
+        <p id="msg"></p>
+        <div class="btns">
+          <button type="submit" class="btn pri" id="start">▶&nbsp;상영 개시</button>
+          <button type="button" class="btn ghost" id="openGuide">사용 안내</button>
+        </div>
       </div>
-    </div>
-    <div class="card full">
-      <div class="order" id="order"></div>
-    </div>
-    <div class="card full guide">
-      <p class="gt">사용 안내</p>
-      <p>영화(OTT)로 넘어가면 전체화면이 풀리니 <kbd>F</kbd> 키를 눌러 주세요</p>
-      <p>상영 중 <kbd>→</kbd> 다음으로 넘기기 · <kbd>Space</kbd> 일시정지 · <kbd>Esc</kbd> 두 번 누르면 상영 중단</p>
-    </div>
-    <p id="msg"></p>
-    <div class="go"><button type="submit" id="start">상영 시작</button></div>
+    </section>
+
+    <section class="win">
+      <div class="wt"><span class="dot"></span>송출 대기열<span class="sp"></span><span id="qCount">총 0편</span></div>
+      <div class="wb">
+        <div class="qhead">
+          <p class="help" style="margin:0">재생할 유튜브 영상 링크를 칸마다 하나씩 넣으세요. 아래 순서대로, 같은 종류 안에서는 번호 순서대로 재생됩니다.</p>
+        </div>
+        <div class="order" id="order"></div>
+        <div class="queue" id="queue"></div>
+        <div class="adds">
+          <button type="button" class="add" data-for="ads">+ 광고 추가</button>
+          <button type="button" class="add" data-for="trailers">+ 예고편 추가</button>
+          <button type="button" class="add" data-for="intro">+ 시작 영상 추가</button>
+        </div>
+      </div>
+    </section>
   </form>
-</main>
+</div>
+
+<div id="guide" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <div class="win">
+    <div class="wt"><span class="dot"></span><span id="gTitle">사용 안내</span><span class="sp"></span><button type="button" class="x" id="closeGuide" aria-label="닫기">✕</button></div>
+    <div class="wb">
+      <ol>
+        <li>상영작 제목과 본편 OTT 링크를 넣습니다.<br><span>OTT 링크는 영화 재생 화면의 주소창 주소입니다.</span></li>
+        <li>송출 대기열에 광고·예고편·시작 영상 유튜브 링크를 넣습니다.<br><span>시작 영상은 본편 바로 직전에 나오는 영상입니다.</span></li>
+        <li>디스코드에서 이 크롬 창을 화면 공유한 뒤 <b>상영 개시</b>를 누릅니다.<br><span>크롬·디스코드 하드웨어 가속을 꺼야 OTT 화면이 검게 나오지 않습니다.</span></li>
+        <li>본편(OTT)으로 넘어가면 전체화면이 풀리니 <kbd>F</kbd> 키를 눌러 주세요.</li>
+        <li>상영 중 <kbd>→</kbd> 다음으로 넘기기 · <kbd>Space</kbd> 일시정지 · <kbd>Esc</kbd> 두 번 상영 중단</li>
+      </ol>
+      <div class="btns"><button type="button" class="btn pri" id="okGuide">확인</button></div>
+    </div>
+  </div>
+</div>
 
 <div id="stage">
   <div id="ytbox"><div id="yt"></div></div>
-  <div id="tag"></div>
-  <section class="scr lobby" id="sLobby">
-    <div class="now">NOW SHOWING</div>
+  <div id="vtag" class="tag t-ads"></div>
+  <section class="scr" id="sLobby">
+    <div class="seal"><b>CGV</b></div>
+    <div class="k">NOW SHOWING</div>
     <h2 id="lTitle"></h2>
-    <div class="soon">잠시 후 상영이 시작됩니다</div>
+    <div class="c">잠시 후 상영이 시작됩니다</div>
     <div class="cd" id="lCd"></div>
   </section>
-  <section class="scr manner" id="sManner">
-    <h3>함께 보는 관람 매너</h3>
-    <div class="mlist">
-      <div class="mi"><svg viewBox="0 0 80 80" fill="none" stroke="#e8c37a" stroke-width="3"><rect x="24" y="10" width="32" height="60" rx="6"/><line x1="36" y1="62" x2="44" y2="62"/><line x1="14" y1="14" x2="66" y2="66" stroke="#b3122e" stroke-width="4"/></svg><span>휴대폰은<br>무음으로</span></div>
-      <div class="mi"><svg viewBox="0 0 80 80" fill="none" stroke="#e8c37a" stroke-width="3"><rect x="30" y="10" width="20" height="36" rx="10"/><path d="M20 38a20 20 0 0 0 40 0"/><line x1="40" y1="58" x2="40" y2="70"/><line x1="14" y1="14" x2="66" y2="66" stroke="#b3122e" stroke-width="4"/></svg><span>디스코드 마이크는<br>잠시 꺼 주세요</span></div>
-      <div class="mi"><svg viewBox="0 0 80 80" fill="none" stroke="#e8c37a" stroke-width="3"><path d="M18 30h44l-6 40H24z"/><path d="M22 30c-4-10 6-16 10-10 2-8 14-8 16 0 4-6 14 0 10 10"/><line x1="34" y1="36" x2="36" y2="64"/><line x1="46" y1="36" x2="44" y2="64"/></svg><span>간식 준비하고<br>편하게 앉기</span></div>
+  <section class="scr" id="sManner">
+    <div class="win mwin">
+      <div class="wt"><span class="dot"></span>관람 수칙 — 상영 중 준수 사항<span class="sp"></span></div>
+      <div class="mrow"><span class="tag">01</span>휴대폰은 무음으로 해 주십시오.</div>
+      <div class="mrow"><span class="tag">02</span>디스코드 마이크는 잠시 꺼 주십시오.</div>
+      <div class="mrow"><span class="tag">03</span>상영 중에는 귀하의 자리에서 일어나지 마십시오.</div>
     </div>
   </section>
-  <section class="scr feature" id="sFeature">
-    <div class="lab">FEATURE PRESENTATION</div>
+  <section class="scr" id="sFeature">
+    <div class="k">FEATURE PRESENTATION</div>
     <h2 id="fTitle"></h2>
   </section>
   <div id="lights"></div>
@@ -160,32 +232,80 @@ kbd{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:
 {
 const $=id=>document.getElementById(id);
 const KEY='home-theater-v1';
-const fields=['title','ads','trailers','intro','ott','lobbySec'], checks=['optLobby','optManner','optTag'];
+const TYPES={ads:'광고',trailers:'예고편',intro:'시작 영상'};
+const fields=['title','ott','lobbySec','ruleSec'],checks=['optLobby','optRule','optTag'];
+let data={ads:[''],trailers:[''],intro:['']};
+
+const ALERTS=['상영 중에는 귀하의 자리에서 일어나지 마십시오.','광고와 예고편이 끝나면 본편이 이어집니다.','상영관 안에서는 휴대폰을 무음으로 해 주십시오.'];
+let ai=0;const showAlert=()=>{const d=new Date();$('alertTx').innerHTML='<b>'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</b>'+ALERTS[ai++%ALERTS.length]};
+showAlert();setInterval(showAlert,8000);
 
 function ytId(u){
-  u=u.trim(); if(!u) return null;
-  if(/^[\w-]{11}$/.test(u)) return u;
+  u=(u||'').trim();if(!u)return null;
+  if(/^[\w-]{11}$/.test(u))return u;
   const m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);
   return m?m[1]:null;
 }
-const lines=t=>t.split(/\n/).map(s=>s.trim()).filter(Boolean);
+const filled=k=>data[k].map(s=>s.trim()).filter(Boolean);
+const esc=v=>v.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');
-  fields.forEach(k=>{if(d[k]!=null)$(k).value=d[k]});checks.forEach(k=>{if(d[k]!=null)$(k).checked=d[k]});}catch(e){}}
-function save(){try{const d={};fields.forEach(k=>d[k]=$(k).value);checks.forEach(k=>d[k]=$(k).checked);localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
-
-function renderOrder(){
-  const a=lines($('ads').value).length,t=lines($('trailers').value).length,s=[];
-  if($('optLobby').checked)s.push('입장 화면');
-  if($('optManner').checked)s.push('관람 안내');
-  if(a)s.push('광고 '+a+'편');
-  if(t)s.push('예고편 '+t+'편');
-  s.push('제목 화면');
-  const v=lines($('intro').value).length;if(v)s.push('시작 영상 '+v+'편');
-  s.push('본 영화');
-  $('order').innerHTML=s.map(x=>'<span class="step">'+x+'</span>').join('<span class="arrow">›</span>');
+function load(){
+  try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');
+    fields.forEach(k=>{if(d[k]!=null)$(k).value=d[k]});
+    checks.forEach(k=>{if(d[k]!=null)$(k).checked=d[k]});
+    Object.keys(TYPES).forEach(k=>{if(typeof d[k]==='string'){const a=d[k].split('\n');data[k]=a.length?a:['']}});
+  }catch(e){}
 }
-$('f').addEventListener('input',()=>{save();renderOrder()});
+function save(){
+  try{const d={};fields.forEach(k=>d[k]=$(k).value);checks.forEach(k=>d[k]=$(k).checked);
+    Object.keys(TYPES).forEach(k=>d[k]=data[k].join('\n'));localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
+}
+
+const X='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l10 10M11 1L1 11"/></svg>';
+const GDESC={ads:'가장 먼저 나오는 영상',trailers:'광고 다음에 나오는 영상',intro:'본편 바로 직전에 나오는 영상'};
+function renderQueue(focus){
+  $('queue').innerHTML=Object.keys(TYPES).map(k=>
+    '<div class="grp"><div class="gh"><b>'+TYPES[k]+'</b>'+GDESC[k]+'</div>'+
+    data[k].map((v,i)=>'<div class="it"><span class="tag t-'+k+'">'+TYPES[k]+' '+(i+1)+'</span><input class="f'+(v.trim()&&!ytId(v)?' bad':'')+'" type="text" data-k="'+k+'" data-i="'+i+'" value="'+esc(v)+'" placeholder="유튜브 링크 붙여 넣기" aria-label="'+TYPES[k]+' '+(i+1)+' 링크"><button type="button" class="del" data-k="'+k+'" data-i="'+i+'" aria-label="'+TYPES[k]+' '+(i+1)+' 지우기">'+X+'</button></div>').join('')+
+    '</div>').join('');
+  if(focus){const el=$('queue').querySelector('input[data-k="'+focus[0]+'"][data-i="'+focus[1]+'"]');if(el){el.focus();el.scrollIntoView({block:'nearest'})}}
+}
+function renderMeta(){
+  const t=$('title').value.trim();
+  $('bTitle').textContent=t||'미정';$('pTitle').textContent=t||'CGV';
+  const a=filled('ads').length,b=filled('trailers').length,c=filled('intro').length;
+  $('bCount').textContent='광고 '+a+' · 예고편 '+b+' · 시작 영상 '+c;
+  $('qCount').textContent='총 '+(a+b+c)+'편';
+  const s=[];
+  if($('optLobby').checked)s.push('입장 화면');
+  if($('optRule').checked)s.push('관람 수칙');
+  if(a)s.push('광고 '+a+'편');
+  if(b)s.push('예고편 '+b+'편');
+  s.push('제목 화면');
+  if(c)s.push('시작 영상 '+c+'편');
+  s.push('본편 (OTT)');
+  $('order').innerHTML=s.map(x=>'<span class="step">'+x+'</span>').join('<span class="arr">›</span>');
+}
+$('queue').addEventListener('input',e=>{
+  const t=e.target;if(!t.dataset.k)return;
+  data[t.dataset.k][+t.dataset.i]=t.value;
+  t.classList.toggle('bad',!!t.value.trim()&&!ytId(t.value));
+  save();renderMeta();
+});
+$('queue').addEventListener('click',e=>{
+  const d=e.target.closest('.del');if(!d)return;
+  const k=d.dataset.k;data[k].splice(+d.dataset.i,1);if(!data[k].length)data[k]=[''];
+  renderQueue();save();renderMeta();
+});
+document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.for;data[k].push('');renderQueue([k,data[k].length-1]);save();renderMeta();
+}));
+$('f').addEventListener('input',e=>{if(e.target.dataset.k)return;save();renderMeta()});
+$('f').addEventListener('change',()=>{save();renderMeta()});
+
+const openG=()=>$('guide').classList.add('on'),closeG=()=>$('guide').classList.remove('on');
+$('openGuide').addEventListener('click',openG);$('closeGuide').addEventListener('click',closeG);$('okGuide').addEventListener('click',closeG);
+$('guide').addEventListener('click',e=>{if(e.target.id==='guide')closeG()});
 
 /* YouTube 플레이어 */
 let player=null,apiReady=false,apiWait=[];
@@ -195,6 +315,7 @@ const whenApi=()=>new Promise(r=>apiReady?r():apiWait.push(r));
 
 let skip=null,running=false,timer=null;
 const wait=ms=>new Promise(r=>{let done=false;const fin=()=>{if(!done){done=true;clearTimeout(timer);r()}};timer=setTimeout(fin,ms);skip=fin});
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
 
 async function playYT(id){
   await whenApi();
@@ -211,7 +332,7 @@ async function playYT(id){
     player._h=onState;player._e=fin;
     setTimeout(()=>{if(!done)$('ytbox').classList.add('show')},700);
     let t0=Date.now();
-    watch=setInterval(()=>{ // 재생이 시작되지 않으면 다시 시도 후 건너뛰기
+    watch=setInterval(()=>{
       let st=-1;try{st=player.getPlayerState()}catch(e){}
       if(st===YT.PlayerState.PLAYING){t0=Date.now();$('ytbox').classList.add('show');return}
       if(st!==YT.PlayerState.PAUSED&&Date.now()-t0>4000){try{player.playVideo()}catch(e){}}
@@ -219,8 +340,8 @@ async function playYT(id){
   });
 }
 
-function tag(text){if(!$('optTag').checked)return;const t=$('tag');t.textContent=text;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
-async function screen(id,ms){$(id).classList.add('show');await wait(ms);$(id).classList.remove('show');await new Promise(r=>setTimeout(r,900))}
+function vtag(k,i,n){if(!$('optTag').checked)return;const t=$('vtag');t.className='tag t-'+k+' show';t.textContent=TYPES[k]+' '+(i+1)+'/'+n;setTimeout(()=>t.classList.remove('show'),3500)}
+async function screen(id,ms){$(id).classList.add('show');await wait(ms);$(id).classList.remove('show');await pause(900)}
 
 async function lobby(sec){
   $('sLobby').classList.add('show');
@@ -229,71 +350,54 @@ async function lobby(sec){
     let skipped=false;await new Promise(r=>{timer=setTimeout(r,1000);skip=()=>{skipped=true;clearTimeout(timer);r()}});
     if(skipped)break;
   }
-  $('sLobby').classList.remove('show');await new Promise(r=>setTimeout(r,900));
+  $('sLobby').classList.remove('show');await pause(900);
 }
 
 async function run(){
   const title=$('title').value.trim()||'오늘의 영화';
-  const ads=lines($('ads').value).map(ytId).filter(Boolean);
-  const trs=lines($('trailers').value).map(ytId).filter(Boolean);
-  const intro=lines($('intro').value).map(ytId).filter(Boolean);
+  const q={};Object.keys(TYPES).forEach(k=>q[k]=filled(k).map(ytId).filter(Boolean));
   const ott=$('ott').value.trim();
   $('lTitle').textContent=$('fTitle').textContent=title;
   running=true;$('setup').style.display='none';$('stage').classList.add('on');
   try{await document.documentElement.requestFullscreen()}catch(e){}
   if($('optLobby').checked)await lobby(Math.max(3,+$('lobbySec').value||15));
-  if(running&&$('optManner').checked)await screen('sManner',7000);
-  for(let i=0;i<ads.length&&running;i++){tag('광고 '+(i+1)+'/'+ads.length);await playYT(ads[i])}
-  for(let i=0;i<trs.length&&running;i++){tag('예고편 '+(i+1)+'/'+trs.length);await playYT(trs[i])}
+  if(running&&$('optRule').checked)await screen('sManner',Math.max(3,+$('ruleSec').value||7)*1000);
+  for(const k of ['ads','trailers'])for(let i=0;i<q[k].length&&running;i++){vtag(k,i,q[k].length);await playYT(q[k][i])}
   if(!running)return;
   $('sFeature').classList.add('show');await wait(4500);
-  $('sFeature').classList.remove('show');await new Promise(r=>setTimeout(r,900));
-  for(let i=0;i<intro.length&&running;i++)await playYT(intro[i]);
-  $('lights').classList.add('on');
+  $('sFeature').classList.remove('show');await pause(900);
+  for(let i=0;i<q.intro.length&&running;i++)await playYT(q.intro[i]);
   if(!running)return;
+  $('lights').classList.add('on');
   if(ott)location.href=ott;else stop();
 }
 function stop(){
   running=false;if(skip)skip();try{player&&player.stopVideo()}catch(e){}
-  document.querySelectorAll('.scr,#ytbox,#tag,#lights').forEach(e=>e.classList.remove('show','on'));
+  document.querySelectorAll('.scr,#ytbox,#vtag,#lights').forEach(e=>e.classList.remove('show','on'));
   $('stage').classList.remove('on');$('setup').style.display='';
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
 }
 
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
-  const all=[...lines($('ads').value),...lines($('trailers').value),...lines($('intro').value)];const n=all.length;
+  const all=[...filled('ads'),...filled('trailers'),...filled('intro')];
   const bad=all.filter(u=>!ytId(u));
-  if(bad.length){$('msg').textContent='유튜브 링크가 아닌 줄이 '+bad.length+'개 있어요: '+bad[0];return}
-  if(!$('ott').value.trim()&&!n){$('msg').textContent='광고·예고편 링크나 OTT 링크를 넣어 주세요';return}
+  if(bad.length){$('msg').textContent='유튜브 링크가 아닌 칸이 '+bad.length+'개 있어요. 빨간 칸을 확인해 주세요.';return}
+  if(!$('ott').value.trim()&&!all.length){$('msg').textContent='영상 링크나 본편 OTT 링크를 넣어 주세요.';return}
   $('msg').textContent='';save();run();
 });
 
 let escAt=0;
 document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('guide').classList.contains('on')){closeG();return}
   if(!running)return;
   if(e.key==='ArrowRight'){e.preventDefault();skip&&skip()}
   else if(e.key===' '){e.preventDefault();try{player.getPlayerState()===1?player.pauseVideo():player.playVideo()}catch(x){}}
   else if(e.key==='Escape'){const n=Date.now();if(n-escAt<1500)stop();escAt=n}
 });
-document.addEventListener('fullscreenchange',()=>{if(running&&!document.fullscreenElement){escAt=Date.now()}});
+document.addEventListener('fullscreenchange',()=>{if(running&&!document.fullscreenElement)escAt=Date.now()});
 
-const X='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l10 10M12 2L2 12"/></svg>';
-const esc=v=>v.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const boxOf=id=>document.querySelector('.list[data-for='+id+']');
-function rows(id,focusLast){
-  const v=$(id).value?$(id).value.split('\n'):[''];
-  boxOf(id).innerHTML=v.map((x,i)=>'<div class="it"><span class="no">'+(i+1)+'</span><input type="text" value="'+esc(x)+'" placeholder="유튜브 링크 붙여 넣기"'+(x.trim()&&!ytId(x)?' class="bad"':'')+'><button type="button" class="del" aria-label="'+(i+1)+'번 지우기">'+X+'</button></div>').join('');
-  if(focusLast){const a=boxOf(id).querySelectorAll('input');a[a.length-1].focus()}
-}
-function sync(id){$(id).value=[...boxOf(id).querySelectorAll('input')].map(i=>i.value.trim()).join('\n');save();renderOrder()}
-['ads','trailers','intro'].forEach(id=>{
-  const b=boxOf(id);
-  b.addEventListener('input',e=>{const t=e.target;t.classList.toggle('bad',!!t.value.trim()&&!ytId(t.value));sync(id)});
-  b.addEventListener('click',e=>{const d=e.target.closest('.del');if(!d)return;const its=[...b.children],i=its.indexOf(d.parentNode);const v=$(id).value.split('\n');v.splice(i,1);$(id).value=v.join('\n');rows(id);save();renderOrder()});
-  document.querySelector('.add[data-for='+id+']').addEventListener('click',()=>{sync(id);$(id).value+='\n';rows(id,true)});
-});
-load();['ads','trailers','intro'].forEach(id=>rows(id));renderOrder();
+load();renderQueue();renderMeta();
 }
 </script>
 </body>
