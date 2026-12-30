@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CGV</title>
+<meta name="build" content="2026-12-30-04">
+<title>8층 강당 — 제5재난대응국</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--bg:#0d1320;--pn:#151f31;--pn2:#1a2538;--ln:#26324a;--ln2:#33415e;--ink:#e3e8f1;--dim:#8a96ab;--dim2:#66728a;--red:#c4372f;--chip:#d9e1ee;--field:#0f1726}
@@ -120,6 +121,15 @@ body.playing .live{display:flex}
 .tag.t-step{background:#24314a;color:#c9d1de}
 .onair.on{color:#e0453b}
 #ready{background:radial-gradient(ellipse 60% 70% at 50% 45%,#1a2846 0,#0b101b 75%);cursor:pointer;pointer-events:auto}
+/* 새 버전 알림 */
+#upd{position:fixed;right:24px;bottom:24px;width:340px;z-index:6;display:none}
+#upd.on{display:flex}
+body.playing #upd{display:none}
+#upd .wb{gap:10px}
+#upd b{font-size:15px}
+#upd p{margin:0;font-size:13px;color:var(--dim)}
+#upd .btns{margin:0}
+#upd .btn{height:40px;font-size:14px}
 /* 상영 화면 */
 #stage{position:fixed;inset:0;background:#0b101b;display:none;cursor:none}
 #stage.on{display:block}
@@ -150,10 +160,10 @@ body.playing .live{display:flex}
 <body>
 <div id="setup">
   <header class="banner">
-    <div class="seal"><b>CGV</b></div>
+    <div class="seal"><b>8F</b></div>
     <div class="btxt">
-      <div class="t1">별관 1층 상영실</div>
-      <h1>CGV</h1>
+      <div class="t1">제5재난대응국 별관</div>
+      <h1>8층 강당</h1>
       <div class="t2">광고와 예고편이 끝나면 본편이 자동으로 이어집니다.</div>
     </div>
     <div class="bnow">
@@ -166,9 +176,9 @@ body.playing .live{display:flex}
 
   <form class="main" id="f">
     <section class="win">
-      <div class="wt"><span class="dot"></span><span id="lTitleW">당직실 상영기 — 상영 준비</span><span class="sp"></span><span class="onair" id="onair">● STANDBY</span></div>
+      <div class="wt"><span class="dot"></span><span id="lTitleW">강당 영사실 — 상영 준비</span><span class="sp"></span><span class="onair" id="onair">● STANDBY</span></div>
       <div class="wb">
-        <div class="screen"><div class="k" id="pK">NOW SHOWING</div><div class="v" id="pTitle">CGV</div><div class="c" id="pC">상영 개시를 누르면 새 창이 열리고 이 화면부터 시작됩니다</div></div>
+        <div class="screen"><div class="k" id="pK">미리보기</div><div class="v" id="pTitle">8층 강당</div><div class="c" id="pC">상영 개시를 누르면 새 창이 열리고 이 화면부터 시작됩니다</div></div>
         <div class="edit">
         <div>
           <label class="lbl" for="title">오늘의 상영작</label>
@@ -231,6 +241,15 @@ body.playing .live{display:flex}
   </form>
 </div>
 
+<div id="upd" class="win" role="status" aria-live="polite">
+  <div class="wt"><span class="dot"></span>알림 — 새 버전 안내<span class="sp"></span><button type="button" class="x" id="updX" aria-label="닫기">✕</button></div>
+  <div class="wb">
+    <b>사이트가 새로 고쳐졌습니다.</b>
+    <p>새로고침하면 바뀐 내용이 적용됩니다. 넣어 둔 링크와 설정은 그대로 남아 있습니다.</p>
+    <div class="btns"><button type="button" class="btn pri" id="updGo">새로고침</button><button type="button" class="btn ghost" id="updLater">나중에</button></div>
+  </div>
+</div>
+
 <div id="guide" role="dialog" aria-modal="true" aria-labelledby="gTitle">
   <div class="win">
     <div class="wt"><span class="dot"></span><span id="gTitle">사용 안내</span><span class="sp"></span><button type="button" class="x" id="closeGuide" aria-label="닫기">✕</button></div>
@@ -252,14 +271,10 @@ body.playing .live{display:flex}
   <div id="ytbox"><div id="yt"></div></div>
   <div id="vtag" class="tag t-ads"></div>
   <section class="scr" id="ready">
-    <div class="seal"><b>CGV</b></div>
-    <div class="k">READY</div>
     <h2 id="rTitle"></h2>
-    <div class="c">디스코드에서 이 창을 화면 공유한 뒤, 화면을 클릭하면 상영이 시작됩니다</div>
+    <div class="c">잠시 후 상영이 시작됩니다</div>
   </section>
   <section class="scr" id="sLobby">
-    <div class="seal"><b>CGV</b></div>
-    <div class="k">NOW SHOWING</div>
     <h2 id="lTitle"></h2>
     <div class="c">잠시 후 상영이 시작됩니다</div>
     <div class="cd" id="lCd"></div>
@@ -268,13 +283,9 @@ body.playing .live{display:flex}
     <div class="win mwin">
       <div class="wt"><span class="dot"></span>관람 수칙 — 상영 중 준수 사항<span class="sp"></span></div>
       <div class="mrow"><span class="tag">01</span>휴대폰은 무음으로 해 주십시오.</div>
-      <div class="mrow"><span class="tag">02</span>디스코드 마이크는 잠시 꺼 주십시오.</div>
+      <div class="mrow"><span class="tag">02</span>마이크는 잠시 꺼 주십시오.</div>
       <div class="mrow"><span class="tag">03</span>상영 중에는 귀하의 자리에서 일어나지 마십시오.</div>
     </div>
-  </section>
-  <section class="scr" id="sFeature">
-    <div class="k">FEATURE PRESENTATION</div>
-    <h2 id="fTitle"></h2>
   </section>
   <div id="lights"></div>
 </div>
@@ -323,7 +334,7 @@ function renderQueue(focus){
 }
 function renderMeta(){
   const t=$('title').value.trim();
-  $('bTitle').textContent=t||'미정';$('pTitle').textContent=t||'CGV';
+  $('bTitle').textContent=t||'미정';$('pTitle').textContent=t||'8층 강당';
   const a=filled('ads').length,b=filled('trailers').length,c=filled('intro').length;
   $('bCount').textContent='광고 '+a+' · 예고편 '+b+' · 시작 영상 '+c;
   $('qCount').textContent='총 '+(a+b+c)+'편';
@@ -332,7 +343,6 @@ function renderMeta(){
   if($('optRule').checked)s.push('관람 수칙');
   if(a)s.push('광고 '+a+'편');
   if(b)s.push('예고편 '+b+'편');
-  s.push('제목 화면');
   if(c)s.push('시작 영상 '+c+'편');
   s.push('본편 (OTT)');
   $('order').innerHTML=s.map(x=>'<span class="step">'+x+'</span>').join('<span class="arr">›</span>');
@@ -368,8 +378,8 @@ function setPlaying(on){
   document.body.classList.toggle('playing',on);
   $('onair').textContent=on?'● ON AIR':'● STANDBY';$('onair').classList.toggle('on',on);
   $('qTitle').textContent=on?'송출 현황':'송출 대기열';
-  $('lTitleW').textContent=on?'당직실 상영기 — 상영 제어':'당직실 상영기 — 상영 준비';
-  if(!on){$('pK').textContent='NOW SHOWING';$('pTitle').textContent=$('title').value.trim()||'CGV';$('pC').textContent='상영 개시를 누르면 새 창이 열리고 이 화면부터 시작됩니다';renderMeta()}
+  $('lTitleW').textContent=on?'강당 영사실 — 상영 제어':'강당 영사실 — 상영 준비';
+  if(!on){$('pK').textContent='미리보기';$('pTitle').textContent=$('title').value.trim()||'8층 강당';$('pC').textContent='상영 개시를 누르면 새 창이 열리고 이 화면부터 시작됩니다';renderMeta()}
 }
 const ST={wait:'대기',now:'재생 중',done:'완료',cut:'빠짐'};
 function renderLive(m){
@@ -377,7 +387,7 @@ function renderLive(m){
   const cur=m.steps[m.cur];
   $('pK').textContent=m.paused?'일시정지':(m.phase==='ready'?'READY':'ON AIR');
   $('pTitle').textContent=m.phase==='ready'?'상영 창 대기 중':(cur?cur.label:'본편으로 이동');
-  $('pC').textContent=m.phase==='ready'?'상영 창을 클릭하면 시작됩니다':(m.phase==='ott'?'본편(OTT)으로 넘어갔습니다':'상영 창에서 재생 중');
+  $('pC').textContent=m.phase==='ready'?'디스코드에서 상영 창을 공유한 뒤, 상영 창을 클릭하면 시작됩니다':(m.phase==='ott'?'본편(OTT)으로 넘어갔습니다':'상영 창에서 재생 중');
   $('cPause').textContent=m.paused?'다시 재생':'일시정지';
   const waitN=m.steps.filter(x=>x.state==='wait').length;
   $('qCount').textContent='남은 순서 '+waitN+'개';
@@ -421,11 +431,10 @@ function buildSteps(){
   if($('optLobby').checked)L.push({type:'lobby',tag:'입장 화면',label:'입장 화면',sec:Math.max(3,+$('lobbySec').value||15)});
   if($('optRule').checked)L.push({type:'rule',tag:'관람 수칙',label:'관람 수칙',sec:Math.max(3,+$('ruleSec').value||7)});
   ['ads','trailers'].forEach(k=>q[k].forEach((id,i)=>L.push({type:'video',k,id,i,n:q[k].length,tag:TYPES[k]+' '+(i+1),label:TYPES[k]+' '+(i+1)+'/'+q[k].length})));
-  L.push({type:'feature',tag:'제목 화면',label:'제목 화면',sec:4.5});
   q.intro.forEach((id,i)=>L.push({type:'video',k:'intro',id,i,n:q.intro.length,tag:TYPES.intro+' '+(i+1),label:TYPES.intro+' '+(i+1)}));
   L.push({type:'ott',tag:'본편',label:'본편 (OTT)'});
   L.forEach(x=>x.state='wait');
-  $('lTitle').textContent=$('fTitle').textContent=$('rTitle').textContent=title;
+  $('lTitle').textContent=$('rTitle').textContent=title;
   return L;
 }
 /* 일시정지를 지키며 기다리기 (건너뛰면 바로 끝) */
@@ -470,7 +479,6 @@ async function runSteps(){
     x.state='now';status();
     if(x.type==='lobby')await showScr('sLobby',x.sec*1000,l=>{const s=Math.ceil(Math.max(0,l)/1000);$('lCd').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')});
     else if(x.type==='rule')await showScr('sManner',x.sec*1000);
-    else if(x.type==='feature')await showScr('sFeature',x.sec*1000);
     else if(x.type==='video'){vtag(x);await playYT(x.id)}
     else if(x.type==='ott'){
       phase='ott';status();
@@ -504,7 +512,7 @@ function cmd(m){
   }
 }
 function initPlayer(){
-  document.title='CGV — 상영 창';
+  document.title='8층 강당 — 상영 창';
   $('setup').style.display='none';$('stage').classList.add('on');$('stage').style.cursor='pointer';
   const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
   steps=buildSteps();
@@ -544,6 +552,23 @@ document.addEventListener('keydown',e=>{if(!PLAYER&&e.key==='Escape'&&$('guide')
 
 load();renderQueue();renderMeta();
 if(PLAYER)initPlayer();
+/* 새 버전 확인 (1분마다, 창으로 돌아올 때) */
+if(!PLAYER&&location.protocol.startsWith('http')){
+  const myBuild=(document.querySelector('meta[name=build]')||{}).content||'';
+  let dismissed='';
+  const check=async()=>{
+    try{
+      const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());
+      const m=t.match(/<meta name="build" content="([^"]+)"/);
+      if(m&&m[1]!==myBuild&&m[1]!==dismissed){$('upd').dataset.build=m[1];$('upd').classList.add('on')}
+    }catch(e){}
+  };
+  setInterval(check,60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+  $('updGo').addEventListener('click',()=>{save();location.reload()});
+  const later=()=>{dismissed=$('upd').dataset.build||'';$('upd').classList.remove('on')};
+  $('updLater').addEventListener('click',later);$('updX').addEventListener('click',later);
+}
 }
 </script>
 </body>
